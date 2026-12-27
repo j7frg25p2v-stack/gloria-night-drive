@@ -51,7 +51,7 @@ npm install
 npm start
 ```
 
-Новая версия выходит так: поменяй `version` в `package.json` и отправь тег, например `v1.0.1`. GitHub соберёт установщики, проверит их запуск и выложит в [Releases](https://github.com/j7frg25p2v-stack/my-project/releases).
+Новая версия выходит так: поменяй `version` в `package.json`, затем на странице [Releases](https://github.com/j7frg25p2v-stack/my-project/releases) создай релиз с новым тегом, например `v1.0.1`. GitHub соберёт установщики, проверит их запуск и сам приложит к релизу.
 
 ## Чужие материалы
 

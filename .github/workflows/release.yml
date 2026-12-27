@@ -77,6 +77,14 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with: { pattern: installer-*, path: out, merge-multiple: true }
-      - run: gh release create "$GITHUB_REF_NAME" out/* --verify-tag --title "Gloria Y33 ${GITHUB_REF_NAME#v}" --notes-file desktop/release-notes.md
+      # The release already exists when the tag was made on the Releases page.
+      - run: |
+          title="Gloria Y33 ${GITHUB_REF_NAME#v}"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" out/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file desktop/release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" out/* --verify-tag --title "$title" --notes-file desktop/release-notes.md
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
