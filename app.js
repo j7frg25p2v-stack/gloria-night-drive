@@ -2,13 +2,12 @@ import * as T from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {Car,manifest,file} from './car.js';
 import * as X from './tex.js';
-import * as DAY from './day.js';
 import {TABS,PRESETS,NOW,L} from './catalog.js';
 const $=i=>document.getElementById(i),cv=$('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- state
 let saved=null;try{saved=JSON.parse(localStorage.getItem('gloria-y33'))}catch{}
 const hot=window.claude?.hot?.data;
-const st=Object.assign({c:{...PRESETS[1][3]},tab:'pre',lights:true,scene:'garage',mode:'photo',ang:'3'},saved,hot?.c?hot:null);st.c={...NOW,...st.c};
+const st=Object.assign({c:{...PRESETS[1][3]},tab:'pre',lights:true,scene:'garage'},saved,hot?.c?hot:null);st.mode='3d';delete st.ang;st.c={...NOW,...st.c};
 for(const k of Object.keys(st.c))if(!(k in NOW))delete st.c[k];for(const[,,S]of TABS)for(const s of S)if(s[0]!=='RANGE'&&s[0]!=='COLOR'&&!s[3].some(o=>o[0]===st.c[s[0]]))st.c[s[0]]=NOW[s[0]];fit(st.c);
 function fit(c){for(const s of TABS[2][2])if(s[5]){const ok=s[5][c.wheel];if(!ok.includes(c[s[0]]))c[s[0]]=ok[0]}return c}let hist=[],cmp=false,view='hero';let DR=null,riding=null;
 const keep=()=>{try{localStorage.setItem('gloria-y33',JSON.stringify({...st,mode:st.mode==='drive'?'3d':st.mode}))}catch{}window.claude?.hot?.snapshot?.(()=>st)};
@@ -58,8 +57,8 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
 // ---- car
 const car=new Car();sc.add(car.root);let prev={},busy=Promise.resolve(),live=false,booting=null;
 const eff=c=>({...c,lip:c.front==='gt'?c.lip:'none',rlip:c.rear==='gt'?c.rlip:0,lights:st.lights});
-function push(){if(DR?.live)return busy;if(st.mode==='photo'&&$('v').dataset.m)angle(st.ang);if(!live)return busy;busy=busy.then(async()=>{const c=eff(cmp?NOW:st.c);await car.apply(c,prev);prev=c;beam();r.shadowMap.needsUpdate=true;need()}).catch(e=>{console.error(e);$('sub').textContent='Не загрузилась деталь. Проверь сеть и выбери её ещё раз.';prev={}});return busy}
-function set(o,v){hist.push({...st.c});if(hist.length>60)hist.shift();Object.assign(st.c,o);fit(st.c);if(v)show(v,st.c);if(cmp){cmp=false;$('cmp').setAttribute('aria-pressed',false)}keep();push();draw();if(v){moved=false;go(v)}}
+function push(){if(DR?.live)return busy;if(!live)return busy;busy=busy.then(async()=>{const c=eff(cmp?NOW:st.c);await car.apply(c,prev);prev=c;beam();r.shadowMap.needsUpdate=true;need()}).catch(e=>{console.error(e);$('sub').textContent='Не загрузилась деталь. Проверь сеть и выбери её ещё раз.';prev={}});return busy}
+function set(o,v){hist.push({...st.c});if(hist.length>60)hist.shift();Object.assign(st.c,o);fit(st.c);if(cmp){cmp=false;$('cmp').setAttribute('aria-pressed',false)}keep();push();draw();if(v){moved=false;go(v)}}
 // ---- panel
 const esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);const same=c=>PRESETS.find(p=>Object.keys(NOW).every(k=>p[3][k]===c[k]));
 const TN=[['pre','Готовые'],...TABS.map(t=>[t[0],t[1]]),['list','Список']];
@@ -75,7 +74,7 @@ const et=c=>Math.round(c.width*12.7+6.35-(c.track-.783)*1000);
 function draw(){
   $('n').innerHTML=TN.map(([k,n])=>`<button role="tab" id="tab-${k}" data-t="${k}" aria-selected="${st.tab===k}">${n}</button>`).join('');
   const o=$('o'),y=o.scrollTop,c=st.c;let h='';
-  if(st.tab==='pre'){const s=same(c);h=`<section><h2>Готовые сборки</h2><div class="g p">${PRESETS.map(p=>`<button data-p="${p[0]}" aria-pressed="${s===p}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join('')}</div><p class="n">Начни со сборки и меняй любую деталь в соседних вкладках. На фото меняются цвет и детали, ракурсы переключаются внизу. В 3D машину можно крутить, а кнопка «Прокатиться» выпускает её на дорогу.</p></section><section><h2>Откуда взяты формы</h2><p class="n">Дневные ракурсы сделаны на фото белой Gloria, которые ты прислал: я перекрасил её в твой цвет и заменил детали. Ночной кадр сделан на фото твоей машины. K-Break, Aimgain и Junction Produce построены по фотографиям продавцов и живой машины, но не по чертежам, поэтому сантиметр-другой может отличаться. В списке только то, что можно заказать. Все комплекты для машин до июня 1997 года, перед заказом сверь свой год.</p></section>`}
+  if(st.tab==='pre'){const s=same(c);h=`<section><h2>Готовые сборки</h2><div class="g p">${PRESETS.map(p=>`<button data-p="${p[0]}" aria-pressed="${s===p}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join('')}</div><p class="n">Начни со сборки и меняй любую деталь в соседних вкладках. Машину можно крутить, а кнопка «Прокатиться» выпускает её на дорогу.</p></section><section><h2>Откуда взяты формы</h2><p class="n">K-Break, Aimgain и Junction Produce построены по фотографиям продавцов и живой машины, но не по чертежам, поэтому сантиметр-другой может отличаться. В списке только то, что можно заказать. Все комплекты для машин до июня 1997 года, перед заказом сверь свой год.</p></section>`}
   else if(st.tab==='list'){const a=items();h=`<section><h2>${a.length?'Список покупок':'Пока всё как сейчас'}</h2>${a.length?`<ul>${a.map(i=>`<li>${i[2]?`<span class="r">${esc(i[2])}</span>`:''}<b>${esc(i[0])}</b><span>${esc(i[1])}</span>${i[3]?`<br><a href="${L[i[3]][1]}" target="_blank" rel="noopener">${esc(L[i[3]][0])}</a>`:''}</li>`).join('')}</ul><p class="t">Итого ${a.sum||'пока без цен'}</p><button class="w" id="copy">Скопировать список</button><p class="n">Цены со страниц продавцов, без доставки, покраски и установки. У Aimgain, выхлопа K-Break и пневмы прайс старый, закладывай больше. Обвес приходит неокрашенным.</p>`:'<p class="n">Выбери сборку или поменяй деталь, и она появится здесь.</p>'}</section>`}
   else{const S=TABS.find(t=>t[0]===st.tab)[2];h=S.map((s,i)=>{if(s[0]==='RANGE')return`<section><h2>${s[1]}</h2>${s[3].map(q=>`<label for="r-${q[0]}">${q[1]}<output id="o-${q[0]}">${q[5](c[q[0]])}</output><input type="range" id="r-${q[0]}" data-r="${q[0]}" data-v="${s[2]}" min="${q[2]}" max="${q[3]}" step="${q[4]}" value="${c[q[0]]}"></label>`).join('')}</section>`;
     if(s[0]==='COLOR')return`<section><h2>${s[1]}</h2><div class="s">${s[4].map(q=>`<button style="background:${q[0]}" data-c="${s[3]}" data-x="${q[0]}" data-v="${s[2]}" title="${q[1]}" aria-label="${q[1]}" aria-pressed="${c[s[3]]===q[0]}"></button>`).join('')}</div><p class="n">${(s[4].find(q=>q[0]===c[s[3]])||['',''])[1]}</p></section>`;
@@ -96,39 +95,25 @@ let sw=0;$('scene').onclick=async()=>{if(sw)return;sw=1;const k=Object.keys(SC);
 $('cmp').onclick=()=>{cmp=!cmp;$('cmp').setAttribute('aria-pressed',cmp);push();draw()};
 $('undo').onclick=()=>{if(!hist.length)return;st.c=hist.pop();cmp=false;$('cmp').setAttribute('aria-pressed',false);keep();push();draw()};
 cv.addEventListener('keydown',e=>{if(st.mode==='drive')return;const a={ArrowLeft:-.15,ArrowRight:.15}[e.key];if(!a)return;e.preventDefault();cam.position.sub(ctl.target).applyAxisAngle(new T.Vector3(0,1,0),a).add(ctl.target);need()});
-// ---- photo mode: six real pictures, see day.js
-const pc=$('pc'),pcx=pc.getContext('2d');let cut=0,drag=false,pics=null;
-const ANG=[['3','Спереди сбоку'],['2','Спереди'],['7','Сбоку'],['4','Сзади сбоку'],['5','Сзади'],['n','Ночью, твоё фото']],SEE={front:['3','2','7','n'],side:['7','3','4','n'],wheel:['3','7','4','n'],rear:['4','5','7'],exh:['5','4'],hood:['3','2'],hero:['3','4','7','5','2','n']};
-let turn=0;async function photo(){const my=++turn,v=st.ang,c=eff(st.c),t=setTimeout(()=>my===turn&&$('ph').classList.add('busy'),250);try{const[a,b]=[await DAY.picture(v,NOW),await DAY.picture(v,c)];if(my!==turn)return;pics=[a,b,v];paint()}finally{clearTimeout(t);if(my===turn)$('ph').classList.remove('busy')}
-  for(const k of['3','4'])if(k!==v)DAY.warm(k)}
-function paint(){if(!pics)return;const w=pc.clientWidth,h=pc.clientHeight;if(!w)return;const d=Math.min(devicePixelRatio,2),[a,b,v]=pics,W0=b.width,H0=b.height,M=DAY.info(v);pc.width=w*d;pc.height=h*d;const s=Math.max(w*d/W0,h*d/H0),x=(w*d-W0*s)*.5,f=innerWidth<=860?.40:.5,y=Math.min(0,Math.max(h*d-H0*s,h*d*f-M.cy*s));pcx.imageSmoothingQuality='high';pcx.setTransform(s,0,0,s,x,y);pcx.drawImage(b,0,0);
-  if(cut>0){pcx.save();pcx.beginPath();pcx.rect(0,0,(cut*w*d-x)/s,H0);pcx.clip();pcx.drawImage(a,0,0);pcx.restore()}pcx.setTransform(d,0,0,d,0,0);const e=Math.max(2,cut*w),Y=h*(innerWidth<=860?.42:.27),k=Math.max(22,e);if(a!==b){pcx.fillStyle='#fff';pcx.fillRect(e-1,0,2,h);pcx.beginPath();pcx.arc(k,Y,20,0,7);pcx.fill();pcx.strokeStyle='#111';pcx.lineWidth=2;pcx.beginPath();for(const q of[-1,1]){pcx.moveTo(k+q*4,Y-6);pcx.lineTo(k+q*10,Y);pcx.lineTo(k+q*4,Y+6)}pcx.stroke()}}
-const mv=e=>{const r=pc.getBoundingClientRect();cut=Math.min(.98,Math.max(0,(e.clientX-r.left)/r.width));paint()};
-pc.addEventListener('pointerdown',e=>{drag=true;try{pc.setPointerCapture(e.pointerId)}catch{}mv(e)});pc.addEventListener('pointermove',e=>drag&&mv(e));for(const k of['pointerup','pointercancel'])pc.addEventListener(k,()=>drag=false);
-pc.addEventListener('keydown',e=>{const a={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(a){e.preventDefault();cut=Math.min(.98,Math.max(0,cut+a));paint()}});
-function caption(){const c=eff(st.c),off=[],n=st.ang==='n';for(const[k,t,ok]of[['susp','посадка'],['optic','линзы в фарах',v=>v!=='lens'],['tail','кристальные фонари',v=>v!=='crystal'],['hoodsp','накладка на капот'],['tint','тонировка']])if(c[k]!==NOW[k]&&!(ok&&ok(c[k])))off.push(t);if(n)for(const[k,t]of[['color','цвет'],['wide','расширители'],['spoiler','спойлер']])if(c[k]!==NOW[k])off.push(t);
-  $('cap').textContent='Тяни белую линию: слева сейчас, справа с деталями.'+(off.length?` Только в 3D: ${off.join(', ')}.`:'')}
-function angle(v){st.ang=v;for(const b of document.querySelectorAll('#an button')){const on=b.dataset.a===v;b.setAttribute('aria-pressed',on);if(on)$('an').scrollTo({left:b.offsetLeft-$('an').clientWidth/2+b.offsetWidth/2,behavior:calm?'auto':'smooth'})}caption();photo().catch(e=>$('cap').textContent=e.message)}
-function show(h,o){if(st.mode!=='photo')return;const L=SEE[h]||SEE.hero;if(!L.includes(st.ang)||st.ang==='n'&&h==='hero'&&o?.color!==NOW.color)st.ang=L[0]}
-function mode(m){st.mode=m;$('v').dataset.m=m;for(const b of document.querySelectorAll('#m button'))b.setAttribute('aria-pressed',b.dataset.m===m);if(m!=='drive'&&DR?.live)unride();if(m==='photo')angle(st.ang);else if(m==='3d'){boot3d();size()}else return ride()}
-$('an').innerHTML=ANG.map(([k,t])=>`<button data-a="${k}">${t}</button>`).join('');$('an').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){angle(b.dataset.a);keep()}});
-$('m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode(b.dataset.m);keep()}});const po=new ResizeObserver(paint);po.observe(pc);
+// ---- the 3D view and the drive
+function mode(m){st.mode=m;$('v').dataset.m=m;if(m!=='drive'&&DR?.live)unride();if(m==='3d'){boot3d();size()}else return ride()}
 // ---- the drive: world and physics in drive.js, its screens in menu.js
 let dgot=0,UI=null;const dseen=()=>{dgot++;$('bar').style.width=dgot/16*100+'%';$('lt').textContent='Дорога и лес'};
 const coarse=matchMedia('(pointer:coarse)').matches,low=coarse||(navigator.hardwareConcurrency||8)<=4;
 function dsize(){UI?.size()}
 function ride(){return riding??=(async()=>{try{await boot3d();if(!live)throw new Error('машина не загрузилась');await busy;$('lh').textContent='Выезжаем';if(!DR){$('bar').style.width='0';$('lt').textContent='Дорога и лес';$('load').classList.remove('off');const[m,u]=await Promise.all([import('./drive.js'),import('./menu.js')]);DR=await m.makeDrive(r,car,dseen,low);UI=u.makeUI({D:DR,r,cv,st,keep,low,coarse,exit(){mode('3d');keep();moved=false;go('hero',true)},name:()=>same(st.c)?.[1]||'Своя сборка'})}
   if(st.mode!=='drive')return;document.body.dataset.drive=1;ctl.enabled=false;stage.visible=false;DR.enter(eff(st.c));await UI.open();$('load').classList.add('off')}
-  catch(e){console.error(e);$('load').classList.add('off');UI?.close();delete document.body.dataset.drive;mode('photo');$('cap').textContent='Поехать не получилось: '+e.message}finally{riding=null;$('lh').textContent='Загружаю машину'}})()}
+  catch(e){console.error(e);if(live)$('load').classList.add('off');UI?.close();delete document.body.dataset.drive;mode('3d');$('sub').textContent='Поехать не получилось: '+e.message}finally{riding=null;$('lh').textContent='Загружаю машину'}})()}
 function unride(){UI.close();DR.leave();delete document.body.dataset.drive;ctl.enabled=true;stage.visible=true;prev={...prev,lights:null};r.shadowMap.autoUpdate=false;car.light(st.lights);beam();r.shadowMap.needsUpdate=true;push();need()}
 $('go').onclick=()=>mode('drive');
 // ---- start
 $('lights').setAttribute('aria-pressed',st.lights);draw();ro.observe(cv);size();go('hero',true);
-let got=0;const seen=n=>{got+=n;$('bar').style.width=Math.min(100,got/8.4e6*100)+'%';$('lt').textContent=(got/1e6).toFixed(1).replace('.',',')+' МБ из 8'};
-// the 3D car loads only when it is asked for
-function boot3d(){return booting??=(async()=>{$('load').classList.remove('off');try{await manifest();const c=eff(st.c);await Promise.all(['body','misc','wheels','f_'+c.front,'r_'+c.rear,'s_'+c.side].map(f=>file(f,seen)));await car.base();await setScene(st.scene);live=true;await push();size();go('hero',true);$('load').classList.add('off');requestAnimationFrame(loop)}catch(e){console.error(e);booting=null;$('load').classList.add('off');mode('photo');$('cap').textContent='3D не загрузилось, проверь интернет: '+e.message}})()}
+let got=0;const seen=n=>{if(!$('again').hidden)return;got+=n;$('bar').style.width=Math.min(100,got/8.4e6*100)+'%';$('lt').textContent=(got/1e6).toFixed(1).replace('.',',')+' МБ из 8'};
+// a failed start stays on the loading screen with the reason and a button to try again
+$('again').onclick=()=>location.reload();
+function boot3d(){return booting??=(async()=>{$('load').classList.remove('off');try{await manifest();const c=eff(st.c);await Promise.all(['body','misc','wheels','f_'+c.front,'r_'+c.rear,'s_'+c.side].map(f=>file(f,seen)));await car.base();await setScene(st.scene);live=true;await push();size();go('hero',true);$('load').classList.add('off');requestAnimationFrame(loop)}catch(e){console.error(e);$('lh').textContent='Машина не загрузилась';$('lt').textContent=e.message;$('again').hidden=false}})()}
 document.fonts?.load?.('700 40px "Sofia Sans Extra Condensed"').then(()=>car.plateMat&&0).catch(()=>{});
-if(!['photo','3d'].includes(st.mode))st.mode='photo';if(!ANG.some(a=>a[0]===st.ang))st.ang='3';mode(st.mode);(st.mode==='3d'?booting:photo()).catch(e=>$('cap').textContent=e.message).finally(()=>{$('load').classList.add('off');window.ready=1});
+mode('3d');booting.finally(()=>{window.ready=1});
 window.__car=car;window.__app={st,mode,get D(){return DR},get UI(){return UI},eff};window.__T=T;
 window.__cam=async(q,o)=>{Object.assign(st.c,{rideF:q[8]+q[9]*1.4,rideR:q[8]-q[9]*1.4,camF:-1,camR:-1.5,color:'#e9e9e4',lights:false},o);st.lights=false;await push();size();const p=new T.Vector3(q[0],q[2],-q[1]),t=new T.Vector3(q[3],q[5],-q[4]);cam.up.set(0,1,0);cam.position.copy(p);cam.lookAt(t);cam.rotateZ(-q[7]);cam.fov=2*Math.atan(450/q[6])*180/Math.PI;cam.aspect=.75;cam.updateProjectionMatrix();r.shadowMap.needsUpdate=true;r.render(sc,cam)};
 window.__v=async(v,o,fov)=>{if(Array.isArray(v)){VW.free=v;v='free'}if(o)Object.assign(st.c,o);size();go(v,true);moved=true;if(fov){cam.position.set(...VW.free[0]);ctl.target.set(...VW.free[1]);cam.fov=fov;cam.updateProjectionMatrix();ctl.update()}await push();r.render(sc,cam);dirty=0};

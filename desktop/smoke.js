@@ -1,5 +1,5 @@
 // Start-up check of the built app: GLORIA_SMOKE=<folder for screenshots>.
-// Opens the photo and the 3D view, resets the graphics card, drives off, then exits 0 or 1.
+// Opens the 3D view, resets the graphics card, drives off, then exits 0 or 1.
 const fs = require('fs');
 const path = require('path');
 
@@ -44,9 +44,7 @@ module.exports = (app, win, out) => {
   win.webContents.once('did-finish-load', async () => {
     try {
       fs.mkdirSync(out, { recursive: true });
-      await step('photo', '0', IDLE + "&&document.getElementById('pc').width>300");
-      await shot('photo', .6);
-      await step('3d', "document.querySelector('#m [data-m=\"3d\"]').click()", IDLE);
+      await step('3d', '0', IDLE + "&&__app.st.mode==='3d'");
       await shot('3d', .6);
       await js("(()=>{const x=document.getElementById('c').getContext('webgl2').getExtension('WEBGL_lose_context');window.ready=0;x.loseContext();setTimeout(()=>x.restoreContext(),500)})()");
       await step('graphics reset', '0', IDLE + "&&__app.st.mode==='3d'");
