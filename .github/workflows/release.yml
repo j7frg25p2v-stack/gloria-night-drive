@@ -27,6 +27,10 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm ci
+      # The version of the program is always the version of the tag, or updates would not be found.
+      - if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
       - run: npx electron-builder ${{ matrix.args }} --publish never
       - name: Install and start (Windows)
         if: runner.os == 'Windows'
@@ -63,10 +67,41 @@ jobs:
           name: installer-${{ matrix.name }}
           path: |
             dist/Gloria-Y33-*.exe
+            dist/Gloria-Y33-*.exe.blockmap
+            dist/latest.yml
             dist/Gloria-Y33-*.dmg
             dist/Gloria-Y33-*.deb
           compression-level: 0
           if-no-files-found: error
+  update:
+    name: Update on Windows
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.1 -c.directories.output=old
+      - run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.2 -c.directories.output=new
+      - name: Install 0.0.1, let it update itself to 0.0.2
+        shell: pwsh
+        run: |
+          Start-Process old/Gloria-Y33-Windows.exe -ArgumentList '/S' -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\gloria-y33\Gloria Y33.exe"
+          $version = { (Get-Item $exe -ErrorAction SilentlyContinue).VersionInfo.ProductVersion }
+          "Before: $(& $version)"
+          if ("$(& $version)" -notlike '0.0.1*') { throw 'The old version was not installed' }
+          $server = Start-Process python -ArgumentList '-m','http.server','8123','--bind','127.0.0.1','--directory','new' -PassThru
+          $env:GLORIA_FEED = 'http://127.0.0.1:8123'
+          $p = Start-Process $exe -PassThru -RedirectStandardOutput update.log
+          if (-not $p.WaitForExit(300000)) { $p.Kill(); Get-Content update.log; throw 'The update was not downloaded' }
+          for ($i = 0; $i -lt 60 -and "$(& $version)" -notlike '0.0.2*'; $i++) { Start-Sleep 2 }
+          Get-Content update.log
+          Stop-Process $server.Id
+          "After: $(& $version)"
+          if ("$(& $version)" -notlike '0.0.2*') { throw 'The update was not installed' }
   release:
     # Also runs when a platform failed: GitHub is sometimes short of Mac machines. Re-running the failed jobs adds the missing files.
     if: always() && startsWith(github.ref, 'refs/tags/v')
@@ -83,7 +118,8 @@ jobs:
           title="Gloria Y33 ${GITHUB_REF_NAME#v}"
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" out/* --clobber
-            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file desktop/release-notes.md
+            # A pre-release is invisible to installed programs, so they see the version only once its files are in place.
+            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file desktop/release-notes.md --prerelease=false --latest
           else
             gh release create "$GITHUB_REF_NAME" out/* --verify-tag --title "$title" --notes-file desktop/release-notes.md
           fi

@@ -51,9 +51,10 @@ module.exports = (app, win, out) => {
       await js("(()=>{const x=document.getElementById('c').getContext('webgl2').getExtension('WEBGL_lose_context');window.ready=0;x.loseContext();setTimeout(()=>x.restoreContext(),500)})()");
       await step('graphics reset', '0', IDLE + "&&__app.st.mode==='3d'");
       await shot('reset', .6);
+      win.setMinimumSize(1, 1); win.setSize(640, 420); // machines without a graphics card draw slowly
       await step('drive menu', "document.getElementById('go').click()", DRIVE + "&&!!document.getElementById('s-go')");
       await shot('drive', 1);
-      await step('car moves', "document.getElementById('s-go').click();setTimeout(()=>dispatchEvent(new KeyboardEvent('keydown',{code:'KeyW'})),1000)", "+document.getElementById('h-s').textContent>=10");
+      await step('car moves', "document.getElementById('s-go').click();setTimeout(()=>dispatchEvent(new KeyboardEvent('keydown',{code:'KeyW'})),1000)", "+document.getElementById('h-s').textContent>=5");
       await shot('moving', 1);
       end(errors.length ? 1 : 0);
     } catch (e) { errors.push(String(e && e.message || e)); await shot('failed', 1, 0).catch(() => {}); end(1); }

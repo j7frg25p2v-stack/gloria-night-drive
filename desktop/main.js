@@ -7,6 +7,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const HOME = 'gloria://app/index.html';
+app.setAppUserModelId('io.github.j7frg25p2v-stack.gloria-y33');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.jpg': 'image/jpeg', '.webp': 'image/webp',
@@ -50,7 +51,9 @@ function open() {
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type === 'keyDown' && input.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
   });
+  win.on('page-title-updated', e => { e.preventDefault(); win.setTitle(`Gloria Y33 ${app.getVersion()}`); });
   if (smoke) require('./smoke.js')(app, win, smoke);
+  else require('./update.js')(win);
   win.loadURL(HOME);
 }
 

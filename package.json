@@ -30,7 +30,8 @@
       "snd/**",
       "vendor/**",
       "desktop/main.js",
-      "desktop/smoke.js"
+      "desktop/smoke.js",
+      "desktop/update.js"
     ],
     "electronLanguages": [
       "ru",
@@ -85,11 +86,21 @@
       "icon": "desktop/icon.png",
       "artifactName": "Gloria-Y33-Linux.${ext}",
       "syncDesktopName": true
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "j7frg25p2v-stack",
+        "repo": "my-project"
+      }
+    ]
   },
   "devDependencies": {
     "electron": "45.8.2",
     "electron-builder": "26.18.0"
   },
-  "desktopName": "gloria-y33.desktop"
+  "desktopName": "gloria-y33.desktop",
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
 }
