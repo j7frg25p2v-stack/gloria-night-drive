@@ -1,0 +1,95 @@
+{
+  "name": "gloria-y33",
+  "productName": "Gloria Y33",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Тюнинг Nissan Gloria Y33 в 3D и поездки по лесу и Новочеркасску",
+  "homepage": "https://github.com/j7frg25p2v-stack/my-project",
+  "author": "j7frg25p2v-stack <j7frg25p2v-stack@users.noreply.github.com>",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "io.github.j7frg25p2v-stack.gloria-y33",
+    "directories": {
+      "output": "dist",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "index.html",
+      "*.js",
+      "menu.css",
+      "cab/**",
+      "city/**",
+      "day/**",
+      "parts/**",
+      "road/**",
+      "scene/**",
+      "snd/**",
+      "vendor/**",
+      "desktop/main.js",
+      "desktop/smoke.js"
+    ],
+    "electronLanguages": [
+      "ru",
+      "en-US",
+      "en"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "artifactName": "Gloria-Y33-Windows.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.games",
+      "icon": "desktop/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "Gloria-Y33-Mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Game",
+      "icon": "desktop/icon.png",
+      "artifactName": "Gloria-Y33-Linux.${ext}",
+      "syncDesktopName": true
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "desktopName": "gloria-y33.desktop"
+}
