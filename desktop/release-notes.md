@@ -1,5 +1,7 @@
 **С телефона или без установки:** [открыть в браузере](https://j7frg25p2v-stack.github.io/gloria-night-drive/)
 
+Игру сделал **VEGA_113**.
+
 Скачай файл для своей системы и открой его:
 
 - **Windows 10 и 11:** `Gloria-Y33-Windows.exe`
