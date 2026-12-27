@@ -100,6 +100,7 @@ jobs:
           if ("$(& $version)" -notlike '0.0.1*') { throw 'The old version was not installed' }
           $server = Start-Process python -ArgumentList '-m','http.server','8123','--bind','127.0.0.1','--directory','new' -PassThru
           $env:GLORIA_FEED = 'http://127.0.0.1:8123'
+          Invoke-WebRequest "$env:GLORIA_FEED/latest.yml" -MaximumRetryCount 30 -RetryIntervalSec 1 | Out-Null
           $p = Start-Process $exe -PassThru -RedirectStandardOutput update.log
           if (-not $p.WaitForExit(300000)) { $p.Kill(); Get-Content update.log; throw 'The update was not downloaded' }
           for ($i = 0; $i -lt 60 -and "$(& $version)" -notlike '0.0.2*'; $i++) { Start-Sleep 2 }
