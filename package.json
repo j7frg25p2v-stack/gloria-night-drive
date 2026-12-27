@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Тюнинг Nissan Gloria Y33 в 3D и поездки по лесу и Новочеркасску",
-  "homepage": "https://github.com/j7frg25p2v-stack/my-project",
+  "homepage": "https://github.com/j7frg25p2v-stack/gloria-night-drive",
   "author": "j7frg25p2v-stack <j7frg25p2v-stack@users.noreply.github.com>",
   "main": "desktop/main.js",
   "scripts": {
@@ -91,7 +91,7 @@
       {
         "provider": "github",
         "owner": "j7frg25p2v-stack",
-        "repo": "my-project"
+        "repo": "gloria-night-drive"
       }
     ]
   },

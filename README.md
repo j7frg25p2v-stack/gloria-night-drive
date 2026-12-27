@@ -13,6 +13,8 @@
 | Mac на Intel | [Gloria-Y33-Mac-x64.dmg](../../releases/latest/download/Gloria-Y33-Mac-x64.dmg) |
 | Ubuntu, Debian, Mint | [Gloria-Y33-Linux.deb](../../releases/latest/download/Gloria-Y33-Linux.deb) |
 
+Версия для Mac собирается отдельно и может появиться позже. Если ссылка для Mac не открывается, загляни в [Releases](../../releases) через несколько часов.
+
 Интернет нужен для скачивания и для ссылок на магазины. Сама программа работает и без него.
 
 ## Установка
