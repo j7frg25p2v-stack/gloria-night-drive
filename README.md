@@ -2,7 +2,48 @@
 
 Тюнинг Nissan Gloria Y33 1996 года: меняй цвет, обвес, диски, спойлеры и посадку в 3D, а потом садись за руль и катайся по лесной дороге или по улицам Новочеркасска.
 
-![Gloria Y33 на зимней дороге](docs/screenshot.jpg)
+![Белая Gloria Y33 в заносе на лесной дороге](docs/drift.jpg)
+
+## Скриншоты
+
+### Тюнинг
+
+<table>
+<tr>
+<td width="50%"><img src="docs/tuning-aero.jpg" alt="Обвес, спойлеры и выхлоп"><br>Обвес, спойлеры и выхлоп</td>
+<td width="50%"><img src="docs/tuning-night.jpg" alt="Junction Produce на ночной площади"><br>Junction Produce на ночной площади</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/tuning-wheels.jpg" alt="Диски: модель, диаметр, ширина и вылет"><br>Диски: модель, диаметр, ширина и вылет</td>
+<td width="50%"><img src="docs/tuning-color.jpg" alt="Цвет и покрытие кузова"><br>Цвет и покрытие кузова</td>
+</tr>
+</table>
+
+### Лес
+
+<table>
+<tr>
+<td width="50%"><img src="docs/forest.jpg" alt="Вечерняя дорога"><br>Вечерняя дорога</td>
+<td width="50%"><img src="docs/winter.jpg" alt="Метель"><br>Метель</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/cabin.jpg" alt="Вид из салона"><br>Вид из салона</td>
+<td width="50%"><img src="docs/screenshot.jpg" alt="Меню перед поездкой"><br>Меню перед поездкой</td>
+</tr>
+</table>
+
+### Новочеркасск
+
+<table>
+<tr>
+<td width="50%"><img src="docs/city-route.jpg" alt="Московская улица, поездка по маршруту"><br>Московская улица, поездка по маршруту</td>
+<td width="50%"><img src="docs/city-day.jpg" alt="Баклановский проспект"><br>Баклановский проспект</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/city-night.jpg" alt="Московская улица ночью"><br>Московская улица ночью</td>
+<td width="50%"><img src="docs/city-evening.jpg" alt="Вечер, камера со стороны"><br>Вечер, камера со стороны</td>
+</tr>
+</table>
 
 ## Скачать
 
