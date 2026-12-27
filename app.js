@@ -14,6 +14,8 @@ function fit(c){for(const s of TABS[2][2])if(s[5]){const ok=s[5][c.wheel];if(!ok
 const keep=()=>{try{localStorage.setItem('gloria-y33',JSON.stringify({...st,mode:st.mode==='drive'?'3d':st.mode}))}catch{}window.claude?.hot?.snapshot?.(()=>st)};
 // ---- renderer
 const r=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});r.toneMapping=T.NeutralToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.shadowMap.autoUpdate=false;
+// A reset of the graphics card (sleep, driver update, switch of cards) wipes textures and light maps for good: start over, the build is saved. Three times at most, so a broken card does not loop.
+cv.addEventListener('webglcontextrestored',()=>{try{const k='gloria-reset',n=+sessionStorage.getItem(k)||0;if(n>=3)return;sessionStorage.setItem(k,n+1)}catch{return}location.reload()});
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.08,120),ctl=new OrbitControls(cam,cv);ctl.enableDamping=!calm;ctl.minDistance=1.6;ctl.maxDistance=9.5;ctl.maxPolarAngle=1.53;ctl.enablePan=false;
 const pm=new T.PMREMGenerator(r),key=new T.DirectionalLight(0xffffff,1);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-3.6,right:3.6,top:3.6,bottom:-3.6,near:1,far:24});key.shadow.bias=-.0004;key.shadow.normalBias=.012;key.shadow.radius=6;key.shadow.blurSamples=16;sc.add(key,key.target);
 // ---- real places: a panorama photo wraps the car, its lower half is projected onto the ground plane

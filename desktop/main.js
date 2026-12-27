@@ -1,6 +1,8 @@
 // Desktop shell: serves the static site from the app folder and shows it in one window.
 const { app, BrowserWindow, Menu, protocol, session, shell } = require('electron');
+const { mkdtempSync } = require('fs');
 const fs = require('fs/promises');
+const { tmpdir } = require('os');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
@@ -17,7 +19,10 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'gloria', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
 ]);
 app.commandLine.appendSwitch('force_high_performance_gpu');
-if (smoke) app.commandLine.appendSwitch('enable-unsafe-swiftshader');
+if (smoke) {
+  app.commandLine.appendSwitch('enable-unsafe-swiftshader');
+  app.setPath('userData', mkdtempSync(path.join(tmpdir(), 'gloria-')));
+}
 
 async function serve(request) {
   const file = path.join(ROOT, decodeURIComponent(new URL(request.url).pathname));
