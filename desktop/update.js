@@ -2,8 +2,10 @@
 // Windows: downloads quietly and installs when the program is closed. Mac and Linux need a paid signature or a password for that, so they offer the download page.
 const { app, dialog, net, Notification, shell } = require('electron');
 
-const RELEASES = 'https://github.com/j7frg25p2v-stack/my-project/releases/latest';
-const LATEST = 'https://api.github.com/repos/j7frg25p2v-stack/my-project/releases/latest';
+// release.yml writes the current address of the repository here, so it can be renamed.
+const { homepage } = require('../package.json');
+const RELEASES = homepage + '/releases/latest';
+const LATEST = homepage.replace('https://github.com/', 'https://api.github.com/repos/') + '/releases/latest';
 const EVERY = 4 * 60 * 60 * 1000;
 let told = null;
 

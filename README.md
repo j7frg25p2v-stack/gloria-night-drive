@@ -8,10 +8,10 @@
 
 | Система | Файл |
 | --- | --- |
-| Windows 10 и 11 | [Gloria-Y33-Windows.exe](https://github.com/j7frg25p2v-stack/my-project/releases/latest/download/Gloria-Y33-Windows.exe) |
-| Mac на M1 и новее | [Gloria-Y33-Mac-arm64.dmg](https://github.com/j7frg25p2v-stack/my-project/releases/latest/download/Gloria-Y33-Mac-arm64.dmg) |
-| Mac на Intel | [Gloria-Y33-Mac-x64.dmg](https://github.com/j7frg25p2v-stack/my-project/releases/latest/download/Gloria-Y33-Mac-x64.dmg) |
-| Ubuntu, Debian, Mint | [Gloria-Y33-Linux.deb](https://github.com/j7frg25p2v-stack/my-project/releases/latest/download/Gloria-Y33-Linux.deb) |
+| Windows 10 и 11 | [Gloria-Y33-Windows.exe](../../releases/latest/download/Gloria-Y33-Windows.exe) |
+| Mac на M1 и новее | [Gloria-Y33-Mac-arm64.dmg](../../releases/latest/download/Gloria-Y33-Mac-arm64.dmg) |
+| Mac на Intel | [Gloria-Y33-Mac-x64.dmg](../../releases/latest/download/Gloria-Y33-Mac-x64.dmg) |
+| Ubuntu, Debian, Mint | [Gloria-Y33-Linux.deb](../../releases/latest/download/Gloria-Y33-Linux.deb) |
 
 Интернет нужен для скачивания и для ссылок на магазины. Сама программа работает и без него.
 
@@ -60,7 +60,7 @@ npm install
 npm start
 ```
 
-Новая версия выходит так: на странице [Releases](https://github.com/j7frg25p2v-stack/my-project/releases) создай релиз с новым тегом, например `v1.0.1`, и отметь «Set as a pre-release». GitHub соберёт установщики с этим номером версии, проверит их запуск, приложит к релизу и сам сделает его последним. После этого его увидят установленные программы.
+Новая версия выходит так: на странице [Releases](../../releases) создай релиз с новым тегом, например `v1.0.1`, и отметь «Set as a pre-release». GitHub соберёт установщики с этим номером версии, проверит их запуск, приложит к релизу и сам сделает его последним. После этого его увидят установленные программы.
 
 ## Чужие материалы
 

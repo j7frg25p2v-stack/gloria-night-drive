@@ -27,6 +27,9 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm ci
+      - name: Write the address of the repository into the program
+        shell: bash
+        run: npm pkg set homepage="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "build.publish[0].repo=${GITHUB_REPOSITORY#*/}"
       # The version of the program is always the version of the tag, or updates would not be found.
       - if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
@@ -83,8 +86,10 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm ci
-      - run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.1 -c.directories.output=old
-      - run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.2 -c.directories.output=new
+      - shell: bash # PowerShell splits these arguments at the dots
+        run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.1 -c.directories.output=old
+      - shell: bash # PowerShell splits these arguments at the dots
+        run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.2 -c.directories.output=new
       - name: Install 0.0.1, let it update itself to 0.0.2
         shell: pwsh
         run: |
@@ -116,6 +121,7 @@ jobs:
       # The release already exists when the tag was made on the Releases page.
       - run: |
           title="Gloria Y33 ${GITHUB_REF_NAME#v}"
+          sed -i "s|REPOSITORY|$GITHUB_SERVER_URL/$GITHUB_REPOSITORY|" desktop/release-notes.md
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" out/* --clobber
             # A pre-release is invisible to installed programs, so they see the version only once its files are in place.
