@@ -1,6 +1,6 @@
 # Gloria Y33
 
-Тюнинг Nissan Gloria Y33 1996 года: меняй цвет, обвес, диски, спойлеры и посадку в 3D, а потом садись за руль и катайся по лесной дороге или по улицам Новочеркасска.
+Тюнинг в 3D и поездки по настоящей карте. Три машины: Nissan Gloria Y33 1996 года, Gloria Y34 и Lada Vesta NG. Меняй цвет, обвес, диски, спойлеры и посадку, а потом садись за руль: лесная дорога, Новочеркасск, Аксай, Ростов-на-Дону, Батайск, станицы и трасса М-4.
 
 Игру сделал **Gao Yasheng**.
 
@@ -8,14 +8,51 @@
 
 ![Белая Gloria Y33 в заносе на лесной дороге](docs/drift.jpg)
 
+## Что умеет
+
+- **Три машины** со своим тюнингом, салоном, звуком и поведением: заднеприводные Gloria с VQ30DET, переднеприводная Vesta с вариатором.
+- **Карта** от Ростова-на-Дону до Персиановского: улицы, дома с номерами, рельеф, стелы на въездах, знаки с названиями и ограничением скорости.
+- **Навигатор:** большая карта на паузе, поиск по улице и номеру дома, маршрут с подсказками.
+- **Живые улицы:** машины держат полосу, стоят на красный, уступают и сигналят.
+- **Поломки:** вмятины, разбитые фары и стёкла, лопнувший пластик, пар и огонь.
+- **Очки** за обгоны впритирку и заносы, замеры 0–100, 0–200 и 100–0, камера «Кино».
+- **День, вечер, ночь и метель**, вид из салона с водителем за рулём.
+- Картинка сама подстраивается под скорость устройства. На паузе в «Графике» есть режим «Быстро».
+
 ## Скриншоты
+
+### Машины
+
+<table>
+<tr>
+<td width="50%"><img src="docs/y33-evening.jpg" alt="Gloria Y33"><br>Gloria Y33</td>
+<td width="50%"><img src="docs/y34-evening.jpg" alt="Gloria Y34"><br>Gloria Y34</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/vesta.jpg" alt="Lada Vesta NG"><br>Lada Vesta NG</td>
+<td width="50%"><img src="docs/vesta-cabin.jpg" alt="Салон Весты"><br>Салон Весты</td>
+</tr>
+</table>
+
+### Карта и дороги
+
+<table>
+<tr>
+<td width="50%"><img src="docs/map.jpg" alt="Большая карта и маршрут до дома"><br>Большая карта и маршрут до дома</td>
+<td width="50%"><img src="docs/rostov.jpg" alt="Ростов-на-Дону и дорога к нему"><br>Ростов-на-Дону и дорога к нему</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/steles.jpg" alt="Стелы на въездах"><br>Стелы на въездах</td>
+<td width="50%"><img src="docs/film.jpg" alt="Камера «Кино» на трассе М-4"><br>Камера «Кино» на трассе М-4</td>
+</tr>
+</table>
 
 ### Тюнинг
 
 <table>
 <tr>
-<td width="50%"><img src="docs/tuning-aero.jpg" alt="Обвес, спойлеры и выхлоп"><br>Обвес, спойлеры и выхлоп</td>
-<td width="50%"><img src="docs/tuning-night.jpg" alt="Junction Produce на ночной площади"><br>Junction Produce на ночной площади</td>
+<td width="50%"><img src="docs/tuning-aero.jpg" alt="Обвес, спойлеры и выхлоп Y33"><br>Обвес, спойлеры и выхлоп Y33</td>
+<td width="50%"><img src="docs/y34-tuning.jpg" alt="Фары, решётки и бамперы Y34"><br>Фары, решётки и бамперы Y34</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/tuning-wheels.jpg" alt="Диски: модель, диаметр, ширина и вылет"><br>Диски: модель, диаметр, ширина и вылет</td>
@@ -30,23 +67,6 @@
 <td width="50%"><img src="docs/forest.jpg" alt="Вечерняя дорога"><br>Вечерняя дорога</td>
 <td width="50%"><img src="docs/winter.jpg" alt="Метель"><br>Метель</td>
 </tr>
-<tr>
-<td width="50%"><img src="docs/cabin.jpg" alt="Вид из салона"><br>Вид из салона</td>
-<td width="50%"><img src="docs/screenshot.jpg" alt="Меню перед поездкой"><br>Меню перед поездкой</td>
-</tr>
-</table>
-
-### Новочеркасск
-
-<table>
-<tr>
-<td width="50%"><img src="docs/city-route.jpg" alt="Московская улица, поездка по маршруту"><br>Московская улица, поездка по маршруту</td>
-<td width="50%"><img src="docs/city-day.jpg" alt="Баклановский проспект"><br>Баклановский проспект</td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/city-night.jpg" alt="Московская улица ночью"><br>Московская улица ночью</td>
-<td width="50%"><img src="docs/city-evening.jpg" alt="Вечер, камера со стороны"><br>Вечер, камера со стороны</td>
-</tr>
 </table>
 
 ## Скачать
@@ -57,6 +77,8 @@
 | Mac на M1 и новее | [Gloria-Y33-Mac-arm64.dmg](../../releases/latest/download/Gloria-Y33-Mac-arm64.dmg) |
 | Mac на Intel | [Gloria-Y33-Mac-x64.dmg](../../releases/latest/download/Gloria-Y33-Mac-x64.dmg) |
 | Ubuntu, Debian, Mint | [Gloria-Y33-Linux.deb](../../releases/latest/download/Gloria-Y33-Linux.deb) |
+
+В установщиках пока прежняя версия игры, с одной Gloria Y33 и без большой карты. Новая уже работает в браузере.
 
 Версия для Mac собирается отдельно и может появиться позже. Если ссылка для Mac не открывается, загляни в [Releases](../../releases) через несколько часов.
 
@@ -99,6 +121,15 @@ sudo apt install ./Gloria-Y33-Linux.deb
 | A, D | руль |
 | Пробел | ручник |
 | C | камера |
+| P | кино |
+| K | большая карта и маршрут |
+| H | сигнал |
+| I | завести и заглушить мотор |
+| J | аварийка |
+| F, N, M | фары, погода, звук |
+| R, T | вернуться на дорогу, починить |
+| Q, E | передачи, если включена ручная коробка |
+| Esc | пауза и настройки |
 | F11 | полный экран |
 
 ## Запуск из исходников
@@ -118,7 +149,13 @@ npm start
 ## Чужие материалы
 
 - Карта: участники [OpenStreetMap](https://www.openstreetmap.org/copyright) и Microsoft Building Footprints через Overture Maps, лицензия ODbL. Рельеф: Terrain Tiles.
+- Ветви деревьев, часть травы и приёмы обработки кадра: [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), © 2026 Diffusion Studio Inc., MIT, текст в [licenses/fuji-drift.txt](licenses/fuji-drift.txt).
+- Текстуры земли: [Poly Haven](https://polyhaven.com) и [ambientCG](https://ambientcg.com), CC0.
 - 3D-движок: [three.js](https://threejs.org), MIT.
 - Звук выхлопа: engine-sim, Ange Yaghi, MIT.
 - Фигура водителя: MakeHuman, CC0.
 - Часть звуков: библиотека Mirli (Soundbox), Mirli Sound Licence v1.
+
+Звуки Mirli можно использовать внутри игры. Раздавать их отдельным набором лицензия не разрешает.
+
+Папка `model/` хранит скрипты, которыми собраны модели, карта и текстуры. Для самой игры они не нужны.

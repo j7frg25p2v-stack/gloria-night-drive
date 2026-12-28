@@ -10,7 +10,7 @@ const HOME = 'gloria://app/index.html';
 app.setAppUserModelId('io.github.j7frg25p2v-stack.gloria-y33');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json', '.jpg': 'image/jpeg', '.webp': 'image/webp',
+  '.json': 'application/json', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8',
 };
 const smoke = process.env.GLORIA_SMOKE;
 let win = null;

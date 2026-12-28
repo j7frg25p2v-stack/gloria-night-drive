@@ -18,7 +18,7 @@ export function makeTrack(){
     // nearest centre-line point; hint keeps it cheap
     find(px,pz,hint=-1){let b=1e18,q=0;const go=i=>{const a=px-x[i],c=pz-z[i],d=a*a+c*c;if(d<b){b=d;q=i}};if(hint>=0)for(let i=-14;i<=14;i++)go(wrap(hint+i,N));if(hint<0||b>1600)for(let i=0;i<N;i++)go(i);const a=px-x[q],c=pz-z[q],al=a*tx[q]+c*tz[q];return{i:q,s:wrap(q*ds+al,L),lat:-a*tz[q]+c*tx[q]}},
     // unevenness of the real surface, metres: long waves, patches, coarse grain. Packed snow is rougher
-    bump(px,pz,snow){return hn(px*.052,pz*.052)*.020+hn(px*.17+9,pz*.17)*.026+hn(px*.40+21,pz*.40+3)*.021+hn(px*1.05,pz*1.05+5)*(snow?.0105:.0088)+(snow?hn(px*3.1,pz*3.1)*.0022:0)-(hn(px*.33+40,pz*.33)>.40?.0045:0)},
+    bump(px,pz,snow){return hn(px*.052,pz*.052)*.020+hn(px*.13+9,pz*.13)*.0135+hn(px*.40+21,pz*.40+3)*.0030+hn(px*1.05,pz*1.05+5)*(snow?.0060:.0022)+(snow?hn(px*3.1,pz*3.1)*.0022:0)-(hn(px*.33+40,pz*.33)>.40?.0045:0)},
     height(s){const f=wrap(s/ds,N),i=f|0;return y[i]+(y[(i+1)%N]-y[i])*(f-i)}};
   return T}
 export{hn};

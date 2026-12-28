@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тюнинг Gloria Y33</title>
-<meta name="claude:search" content="Примерка тюнинга на Nissan Gloria Y33 1996 года: в 3D меняются цвет, бамперы, пороги, диски, спойлеры и выхлоп, есть список покупок с ценами. На собранной машине можно прокатиться по лесной дороге или по улицам Новочеркасска, построенным по открытой карте: из салона с водителем за рулём или снаружи, днём, вечером, ночью и в метель, с заносами, авариями, дымом и ремонтом. Тёмная страница. Car configurator, body kit visualizer, driving game.">
+<meta name="claude:search" content="Примерка тюнинга на Nissan Gloria Y33 1996 года, Gloria Y34 и Lada Vesta NG: в 3D меняются цвет, бамперы, пороги, диски, спойлеры и выхлоп, есть список покупок с ценами. На любой из трёх машин можно прокатиться по лесной дороге или по улицам Новочеркасска, Аксая и Ростова-на-Дону, построенным по открытой карте: из салона с водителем за рулём или снаружи, днём, вечером, ночью и в метель, с заносами, авариями, дымом и ремонтом. Тёмная страница. Car configurator, body kit visualizer, driving game.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans:wght@200..700&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0d0f0f;--p:#151817;--c:#202423;--ink:#f1efe9;--mut:#aeb0a9;--red:#ff4a36;--line:#343a38}
@@ -14,8 +14,9 @@ button[aria-pressed=true]{background:var(--ink);color:#111}
 #v{position:relative;overflow:hidden;height:100%}canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-3px}
 #v::after{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(#000000a6,#0000);pointer-events:none}#t{z-index:1;position:absolute;left:24px;top:20px;pointer-events:none;text-shadow:0 1px 12px #000}h1{font-size:44px;font-weight:700}#t p{margin:4px 0 0;color:#d8d6cf}
 #b{position:absolute;left:24px;right:24px;bottom:20px;display:flex;gap:8px;flex-wrap:wrap}#b button{flex:none;background:#151817e6;padding-inline:14px}#b button[aria-pressed=true]{background:var(--ink)}
-#v:not([data-m="3d"]) #b{display:none}
-#m{z-index:1;position:absolute;right:20px;top:20px;display:flex;background:#151817e6;border-radius:10px;padding:3px}#m button{background:none;min-height:40px;padding:6px 13px;font-weight:500}
+#cap{z-index:1;position:absolute;left:24px;right:24px;bottom:78px;margin:0;max-width:62ch;font-size:15px;color:#f1efe9;text-shadow:0 1px 6px #000,0 0 2px #000;pointer-events:none}#v:not([data-m="3d"]) #b{display:none}
+#m{z-index:1;position:absolute;right:20px;top:20px;display:flex;background:#151817e6;border-radius:10px;padding:3px}#m button{background:none;min-height:40px;padding:6px 13px;font-weight:500}#m button[aria-pressed=true]{background:var(--ink)}
+#cars{display:flex;margin-right:3px}#cars button{font-variant-numeric:tabular-nums}
 #load{z-index:2;position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:var(--bg);font-size:17px;transition:opacity .5s}#load i{display:block;width:240px;height:4px;background:var(--c);border-radius:2px;overflow:hidden}#load b{display:block;height:100%;width:0;background:var(--red)}#load button{text-align:center}#load.off{opacity:0;pointer-events:none}
 aside{background:var(--p);display:flex;flex-direction:column;height:100%}
 nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);flex:none;scrollbar-width:none;padding-inline:8px}nav button{flex:none;background:none;border-radius:0;white-space:nowrap;font-size:14.5px;padding:12px 7px;color:var(--mut);border-bottom:3px solid transparent;font-weight:500}nav button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
@@ -28,14 +29,15 @@ label{display:grid;grid-template-columns:1fr auto;margin-top:8px}label input{gri
 .p button{display:block;min-height:64px}.p b{display:block;font:700 23px/1.1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}.p span{font-size:13px;opacity:.78}
 ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid var(--line)}li b{display:block;font-weight:600}li span{color:var(--mut)}.t{font:700 27px/1.15 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;margin:18px 0 0}li .r{float:right;color:var(--ink);margin-left:10px;font-weight:600}
 .w{background:var(--red);color:#140403;font-weight:600;width:100%;text-align:center;margin-top:16px}.w:hover{background:#ff6a58}
-#go{background:var(--red)!important;color:#140403;font-weight:600!important}#go:hover{background:#ff6a58!important}
-body[data-drive]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,100%)}body[data-drive] :is(aside,#t,#m,#b){display:none!important}body[data-drive] #v::after{display:none}#d{display:none}
-@media(max-width:860px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(250px,46%) minmax(0,1fr)}#t{left:16px;top:12px}h1{font-size:27px}#t p{display:none}#m{right:12px;top:12px}#m button{padding-inline:11px;font-size:14px}#t{right:150px}h1{line-height:1}#b{left:12px;right:12px;bottom:10px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#b button{white-space:nowrap;padding-inline:9px;font-size:14px}#o{padding-inline:16px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#go{background:var(--red)!important;color:#140403;font-weight:600!important;}#go:hover{background:#ff6a58!important}
+body[data-drive]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,100%)}body[data-drive] :is(aside,#t,#m,#b,#cap){display:none!important}body[data-drive] #v::after{display:none}#d{display:none}
+@media(max-width:860px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(250px,46%) minmax(0,1fr)}#t{left:16px;top:12px}h1{font-size:27px}#t p{display:none}#m{right:12px;top:12px}#m button{padding-inline:11px;font-size:14px}#cap{left:16px;right:16px;bottom:62px;font-size:13px;line-height:1.35}#t{right:140px}h1{line-height:1}#b{left:12px;right:12px;bottom:10px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#b button{white-space:nowrap;padding-inline:9px;font-size:14px}#o{padding-inline:16px}}
+@media(max-width:560px){#t{top:70px;right:16px}h1{font-size:24px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><link rel="stylesheet" href="menu.css"></head><body>
 <main id="v"><canvas id="c" tabindex="0" aria-label="3D-модель Nissan Gloria Y33. Вращайте мышью или пальцем"></canvas>
-<div id="t"><h1>Nissan Gloria Y33</h1><p id="sub">1996, Gran Turismo</p></div>
-<div id="m"><button id="go">Прокатиться</button></div>
+<div id="t"><h1 id="h1">Nissan Gloria Y33</h1><p id="sub">1996, Gran Turismo</p></div>
+<p id="cap" role="status"></p>
+<div id="m"><div id="cars" role="group" aria-label="Машина"></div><button id="go">Прокатиться</button></div>
 <div id="b"><button id="lights" aria-pressed="true">Фары</button><button id="scene">Автосервис</button><button id="cmp" aria-pressed="false">Как сейчас</button><button id="undo">Отменить</button></div>
 <div id="load"><h2 id="lh" style="margin:0">Загружаю машину</h2><i><b id="bar"></b></i><span id="lt">0 МБ из 8</span><button id="again" hidden>Попробовать ещё раз</button></div>
 <div id="d"></div></main>
