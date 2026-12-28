@@ -1,6 +1,6 @@
 {
   "name": "gloria-y33",
-  "productName": "Gloria Y33",
+  "productName": "Don Drive",
   "version": "1.0.0",
   "private": true,
   "description": "Тюнинг Gloria Y33, Gloria Y34 и Lada Vesta в 3D и поездки по Новочеркасску, Ростову-на-Дону и лесу",
@@ -55,7 +55,7 @@
       "installerLanguages": [
         "ru_RU"
       ],
-      "artifactName": "Gloria-Y33-Windows.${ext}"
+      "artifactName": "Don-Drive-Windows.${ext}"
     },
     "mac": {
       "target": [
@@ -71,7 +71,7 @@
       "icon": "desktop/icon.png",
       "identity": "-",
       "hardenedRuntime": false,
-      "artifactName": "Gloria-Y33-Mac-${arch}.${ext}"
+      "artifactName": "Don-Drive-Mac-${arch}.${ext}"
     },
     "linux": {
       "target": [
@@ -84,7 +84,7 @@
       ],
       "category": "Game",
       "icon": "desktop/icon.png",
-      "artifactName": "Gloria-Y33-Linux.${ext}",
+      "artifactName": "Don-Drive-Linux.${ext}",
       "syncDesktopName": true
     },
     "publish": [

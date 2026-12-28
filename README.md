@@ -1,4 +1,4 @@
-# Gloria Night Drive
+# Don Drive
 
 Тюнинг в 3D и поездки по настоящей карте. Три машины: Nissan Gloria Y33 1996 года, Gloria Y34 и Lada Vesta NG. Меняй цвет, обвес, диски, спойлеры и посадку, а потом садись за руль: лесная дорога, Новочеркасск, Аксай, Ростов-на-Дону, Батайск, станицы и трасса М-4.
 
@@ -73,12 +73,12 @@
 
 | Система | Файл |
 | --- | --- |
-| Windows 10 и 11 | [Gloria-Y33-Windows.exe](../../releases/latest/download/Gloria-Y33-Windows.exe) |
-| Mac на M1 и новее | [Gloria-Y33-Mac-arm64.dmg](../../releases/latest/download/Gloria-Y33-Mac-arm64.dmg) |
-| Mac на Intel | [Gloria-Y33-Mac-x64.dmg](../../releases/latest/download/Gloria-Y33-Mac-x64.dmg) |
-| Ubuntu, Debian, Mint | [Gloria-Y33-Linux.deb](../../releases/latest/download/Gloria-Y33-Linux.deb) |
+| Windows 10 и 11 | [Don-Drive-Windows.exe](../../releases/latest) |
+| Mac на M1 и новее | [Don-Drive-Mac-arm64.dmg](../../releases/latest) |
+| Mac на Intel | [Don-Drive-Mac-x64.dmg](../../releases/latest) |
+| Ubuntu, Debian, Mint | [Don-Drive-Linux.deb](../../releases/latest) |
 
-Gloria Y34, Lada Vesta и большая карта есть в программе начиная с версии 1.1.0. Номер последней версии виден на странице [Releases](../../releases).
+Раньше игра называлась Gloria Y33. Новое название, Gloria Y34, Lada Vesta и большая карта есть в программе начиная с версии 1.1.0. Номер последней версии виден на странице [Releases](../../releases).
 
 Версия для Mac собирается отдельно и может появиться позже. Если ссылка для Mac не открывается, загляни в [Releases](../../releases) через несколько часов.
 
@@ -96,12 +96,12 @@ Gloria Y34, Lada Vesta и большая карта есть в программ
 
 **Windows.** Открой скачанный файл. Если появится синее окно «Система Windows защитила ваш компьютер», нажми «Подробнее», затем «Выполнить в любом случае». Программа установится сама и появится на рабочем столе. Удалить её можно в разделе «Приложения» в настройках Windows.
 
-**Mac.** Открой файл и перетащи Gloria Y33 в «Программы». Попробуй запустить её. Если macOS откажет, открой «Системные настройки», раздел «Конфиденциальность и безопасность», и внизу нажми «Всё равно открыть».
+**Mac.** Открой файл и перетащи Don Drive в «Программы». Попробуй запустить её. Если macOS откажет, открой «Системные настройки», раздел «Конфиденциальность и безопасность», и внизу нажми «Всё равно открыть».
 
 **Linux.** Открой файл в центре приложений или выполни в папке со скачанным файлом:
 
 ```bash
-sudo apt install ./Gloria-Y33-Linux.deb
+sudo apt install ./Don-Drive-Linux.deb
 ```
 
 ## Обновления

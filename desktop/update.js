@@ -26,7 +26,7 @@ async function install() {
   if (feed) return app.quit();
   if (told === version) return;
   told = version;
-  new Notification({ title: 'Gloria Y33', body: `Версия ${version} скачана и установится, когда ты закроешь программу.` }).show();
+  new Notification({ title: 'Don Drive', body: `Версия ${version} скачана и установится, когда ты закроешь программу.` }).show();
 }
 
 async function offer(win) {
@@ -36,7 +36,7 @@ async function offer(win) {
   if (!newer(version, app.getVersion()) || told === version || win.isDestroyed()) return;
   told = version;
   const { response } = await dialog.showMessageBox(win, {
-    type: 'info', title: 'Gloria Y33', message: `Вышла версия ${version}`, detail: `У тебя установлена ${app.getVersion()}.`,
+    type: 'info', title: 'Don Drive', message: `Вышла версия ${version}`, detail: `У тебя установлена ${app.getVersion()}.`,
     buttons: ['Скачать', 'Позже'], defaultId: 0, cancelId: 1,
   });
   if (response === 0) shell.openExternal(RELEASES);

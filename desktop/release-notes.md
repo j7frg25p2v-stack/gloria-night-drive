@@ -2,6 +2,8 @@
 
 Игру сделал **Gao Yasheng**.
 
+Раньше игра называлась Gloria Y33. Теперь машин три, и название общее: **Don Drive**. Сохранённый тюнинг остаётся на месте.
+
 ## Что нового
 
 - **Ещё две машины:** Nissan Gloria Y34 и Lada Vesta NG, у каждой свой тюнинг, салон и звук.
@@ -15,10 +17,10 @@
 
 Скачай файл для своей системы и открой его:
 
-- **Windows 10 и 11:** `Gloria-Y33-Windows.exe`
-- **Mac на M1 и новее:** `Gloria-Y33-Mac-arm64.dmg`
-- **Mac на Intel:** `Gloria-Y33-Mac-x64.dmg`
-- **Ubuntu, Debian, Mint:** `Gloria-Y33-Linux.deb`
+- **Windows 10 и 11:** `Don-Drive-Windows.exe`
+- **Mac на M1 и новее:** `Don-Drive-Mac-arm64.dmg`
+- **Mac на Intel:** `Don-Drive-Mac-x64.dmg`
+- **Ubuntu, Debian, Mint:** `Don-Drive-Linux.deb`
 
 У программы нет платной подписи, поэтому при первом запуске система может показать предупреждение. Что нажать, написано [в инструкции](REPOSITORY#установка).
 

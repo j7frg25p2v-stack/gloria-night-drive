@@ -37,8 +37,8 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          Start-Process dist/Gloria-Y33-Windows.exe -ArgumentList '/S' -Wait
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Gloria Y33.exe' | Select-Object -First 1
+          Start-Process dist/Don-Drive-Windows.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Don Drive.exe' | Select-Object -First 1
           if (-not $exe) { throw 'The program was not installed' }
           "Installed: $($exe.FullName)"
           $p = Start-Process $exe.FullName -PassThru -RedirectStandardOutput smoke.log
@@ -48,15 +48,15 @@ jobs:
       - name: Install and start (Mac)
         if: runner.os == 'macOS'
         run: |
-          hdiutil attach dist/Gloria-Y33-Mac-*.dmg -mountpoint /tmp/dmg -nobrowse -quiet
-          cp -R "/tmp/dmg/Gloria Y33.app" /Applications/
-          codesign --verify --deep --strict "/Applications/Gloria Y33.app"
-          "/Applications/Gloria Y33.app/Contents/MacOS/Gloria Y33"
+          hdiutil attach dist/Don-Drive-Mac-*.dmg -mountpoint /tmp/dmg -nobrowse -quiet
+          cp -R "/tmp/dmg/Don Drive.app" /Applications/
+          codesign --verify --deep --strict "/Applications/Don Drive.app"
+          "/Applications/Don Drive.app/Contents/MacOS/Don Drive"
       - name: Install and start (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb ./dist/Gloria-Y33-Linux.deb
+          sudo apt-get install -y -qq xvfb ./dist/Don-Drive-Linux.deb
           xvfb-run -a -s '-screen 0 1440x900x24' gloria-y33
       - uses: actions/upload-artifact@v7
         if: always()
@@ -67,11 +67,11 @@ jobs:
         with:
           name: installer-${{ matrix.name }}
           path: |
-            dist/Gloria-Y33-*.exe
-            dist/Gloria-Y33-*.exe.blockmap
+            dist/Don-Drive-*.exe
+            dist/Don-Drive-*.exe.blockmap
             dist/latest.yml
-            dist/Gloria-Y33-*.dmg
-            dist/Gloria-Y33-*.deb
+            dist/Don-Drive-*.dmg
+            dist/Don-Drive-*.deb
           compression-level: 0
           if-no-files-found: error
   # Apart from the others: GitHub is often short of Mac machines, and a release must not wait for them.
@@ -98,15 +98,16 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - shell: bash # PowerShell splits these arguments at the dots
-        run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.1 -c.directories.output=old
+        run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.1 -c.productName="Gloria Y33" -c.extraMetadata.productName="Gloria Y33" -c.directories.output=old
       - shell: bash # PowerShell splits these arguments at the dots
         run: npx electron-builder --win --publish never -c.extraMetadata.version=0.0.2 -c.directories.output=new
-      - name: Install 0.0.1, let it update itself to 0.0.2
+      - name: Install 0.0.1 under the old name, let it update itself to 0.0.2
         shell: pwsh
         run: |
-          Start-Process old/Gloria-Y33-Windows.exe -ArgumentList '/S' -Wait
+          Start-Process old/Don-Drive-Windows.exe -ArgumentList '/S' -Wait
           $exe = "$env:LOCALAPPDATA\Programs\gloria-y33\Gloria Y33.exe"
-          $version = { (Get-Item $exe -ErrorAction SilentlyContinue).VersionInfo.ProductVersion }
+          $new = "$env:LOCALAPPDATA\Programs\gloria-y33\Don Drive.exe"
+          $version = { (Get-Item $new, $exe -ErrorAction SilentlyContinue | Select-Object -First 1).VersionInfo.ProductVersion }
           "Before: $(& $version)"
           if ("$(& $version)" -notlike '0.0.1*') { throw 'The old version was not installed' }
           $server = Start-Process python -ArgumentList '-m','http.server','8123','--bind','127.0.0.1','--directory','new' -PassThru
@@ -119,6 +120,8 @@ jobs:
           Stop-Process $server.Id
           "After: $(& $version)"
           if ("$(& $version)" -notlike '0.0.2*') { throw 'The update was not installed' }
+          if (Test-Path $exe) { throw 'The program under the old name is still there' }
+          Get-ChildItem ([Environment]::GetFolderPath('Desktop')), "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Filter '*.lnk' | ForEach-Object { "Shortcut: $($_.Name)" }
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
@@ -131,7 +134,7 @@ jobs:
         with: { pattern: installer-*, path: out, merge-multiple: true }
       # The release already exists when the tag was made on the Releases page.
       - run: |
-          title="Gloria Y33 ${GITHUB_REF_NAME#v}"
+          title="Don Drive ${GITHUB_REF_NAME#v}"
           sed -i "s|REPOSITORY|$GITHUB_SERVER_URL/$GITHUB_REPOSITORY|" desktop/release-notes.md
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" out/* --clobber

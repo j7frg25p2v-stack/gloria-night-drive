@@ -7,6 +7,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const HOME = 'gloria://app/index.html';
+// Up to version 1.0.1 the program was called Gloria Y33: saved builds and records stay in that folder.
+app.setPath('userData', path.join(app.getPath('appData'), 'Gloria Y33'));
 app.setAppUserModelId('io.github.j7frg25p2v-stack.gloria-y33');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -42,7 +44,7 @@ const openOutside = url => { if (/^https:\/\//.test(url)) shell.openExternal(url
 function open() {
   win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 420, minHeight: 560,
-    title: 'Gloria Y33', backgroundColor: '#0d0f0f', autoHideMenuBar: true, show: false,
+    title: 'Don Drive', backgroundColor: '#0d0f0f', autoHideMenuBar: true, show: false,
   });
   win.once('ready-to-show', () => { if (!smoke) win.maximize(); win.show(); });
   win.on('closed', () => { win = null; });
@@ -51,7 +53,7 @@ function open() {
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type === 'keyDown' && input.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
   });
-  win.on('page-title-updated', e => { e.preventDefault(); win.setTitle(`Gloria Y33 ${app.getVersion()}`); });
+  win.on('page-title-updated', e => { e.preventDefault(); win.setTitle(`Don Drive ${app.getVersion()}`); });
   if (smoke) require('./smoke.js')(app, win, smoke);
   else require('./update.js')(win);
   win.loadURL(HOME);
